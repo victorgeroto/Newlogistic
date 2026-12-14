@@ -115,6 +115,22 @@ npm run dev                 # http://localhost:5173
 
 Acesse http://localhost:5173, clique em **Criar espaço** e, no Painel, em **Gerar dados de demonstração**.
 
+### Dados de demonstração completos (seed)
+
+```bash
+cd backend
+npm run seed             # cria a empresa "Logística Modelo"
+npm run seed -- --reset  # apaga e recria do zero
+```
+
+A seed mostra no terminal cada etapa do que está criando:
+- 2 armazéns com cerca de 480 produtos, divergências e pedidos;
+- 4 veículos: VUC, Toco, Truck e Carreta;
+- 4 planos de carga, incluindo um com excesso de peso e alertas de eixo;
+- 3 usuários: proprietário, administrador e operador.
+
+A senha é gerada na hora e aparece só no seu terminal. Para usar uma senha fixa, defina `SEED_PASSWORD` no `.env`.
+
 ### Produção
 
 ```bash

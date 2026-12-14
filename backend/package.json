@@ -12,7 +12,8 @@
   "scripts": {
     "dev": "node --env-file-if-exists=.env --watch --disable-warning=ExperimentalWarning src/server.js",
     "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/server.js",
-    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\""
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\"",
+    "seed": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/seed.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
