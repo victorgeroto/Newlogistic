@@ -411,3 +411,42 @@ input[type=range]:focus { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Simulação integrada (CD + doca + caminhão) ---------- */
+.sim .panel-body label.field-label { display: flex; flex-direction: column; gap: .3rem; }
+.sim-transport { display: flex; gap: .45rem; align-items: center; flex-wrap: wrap; }
+.sim-transport .btn { display: inline-flex; align-items: center; gap: .4rem; }
+.sim-play { flex: 1; justify-content: center; }
+.sim-timeline { display: flex; flex-direction: column; gap: .35rem; }
+.sim-track { position: relative; height: 8px; border-radius: 4px; background: var(--sand); overflow: hidden; }
+.sim-track .ph { position: absolute; top: 0; bottom: 0; }
+.sim-track .ph + .ph { border-left: 2px solid var(--white); }
+.ph-pick { background: #d0ad86; }
+.ph-dock { background: #8c7b6b; }
+.ph-load { background: var(--primary); }
+.sim-head { position: absolute; top: -2px; bottom: -2px; width: 3px; margin-left: -1.5px; background: var(--black); border-radius: 2px; }
+.sim-timeline input[type=range] { width: 100%; accent-color: var(--primary); margin: 0; }
+.sim-clock { display: flex; align-items: baseline; gap: .45rem; font-variant-numeric: tabular-nums; }
+.sim-clock b { font-size: 1.35rem; letter-spacing: -.02em; }
+.sim-clock span { color: var(--muted); font-size: .78rem; }
+.sim-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.sim-steps li { display: flex; gap: .45rem; align-items: flex-start; padding: .5rem .55rem; border: 1px solid var(--line); border-radius: 10px; background: var(--white); transition: background .2s, border-color .2s; }
+.sim-steps li i { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line-strong); display: grid; place-items: center; margin-top: 1px; }
+.sim-steps li b { display: block; font-size: .8rem; }
+.sim-steps li small { color: var(--muted); font-size: .7rem; }
+.sim-steps li.now { border-color: var(--accent); background: var(--cream); }
+.sim-steps li.now i { border-color: var(--primary); background: radial-gradient(circle, var(--primary) 38%, transparent 42%); }
+.sim-steps li.done i { border-color: var(--primary); background: var(--primary); color: var(--white); }
+.sim-log { border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; display: flex; flex-direction: column; gap: .45rem; }
+.sim-log > b { font-size: .8rem; }
+.sim-log p { margin: 0; font-size: .82rem; }
+.sim-log ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
+.sim-log li { display: grid; grid-template-columns: 42px 1fr; gap: .4rem; font-size: .78rem; line-height: 1.35; animation: fadeUp .3s both; }
+.sim-log li:not(:first-child) { opacity: .7; }
+.sim-log time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sim-log li.k-done span { font-weight: 700; }
+.sim-cams { position: absolute; top: 1rem; right: 1rem; background: rgba(255, 255, 255, .92); backdrop-filter: blur(6px); }
+.sim-phase { position: absolute; top: 1rem; left: 1rem; display: inline-flex; align-items: center; gap: .5rem; background: rgba(20, 17, 16, .8); color: var(--cream); padding: .4rem .75rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.sim-phase .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1.6s infinite; }
+.sim-phase .dot.ph-done { animation: none; background: #7fb08a; }
+.stage-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--sand); font-size: .9rem; }

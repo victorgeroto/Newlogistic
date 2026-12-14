@@ -11,6 +11,7 @@ import Settings from './pages/Settings';
 // As telas 3D carregam sob demanda (three.js é pesado)
 const WarehouseView = lazy(() => import('./pages/WarehouseView'));
 const PlanView = lazy(() => import('./pages/PlanView'));
+const Simulation = lazy(() => import('./pages/Simulation'));
 
 function useBrandTheme(company: Company | null) {
   useEffect(() => {
@@ -38,6 +39,7 @@ function Shell() {
           <NavLink to="/" end><Svg>{Icon.grid}</Svg>Painel</NavLink>
           <NavLink to="/cd"><Svg>{Icon.warehouse}</Svg>CD 3D</NavLink>
           <NavLink to="/cargo"><Svg>{Icon.truck}</Svg>CargoFit</NavLink>
+          <NavLink to="/simulacao"><Svg>{Icon.sim}</Svg>Simulação</NavLink>
           <span className="nav-section">Conta</span>
           <NavLink to="/config"><Svg>{canManage(user) ? Icon.settings : Icon.users}</Svg>{canManage(user) ? 'Empresa & equipe' : 'Equipe'}</NavLink>
         </nav>
@@ -55,6 +57,7 @@ function Shell() {
             <Route path="/cd/:id" element={<WarehouseView />} />
             <Route path="/cargo" element={<CargoFit />} />
             <Route path="/cargo/plano/:id" element={<PlanView />} />
+            <Route path="/simulacao" element={<Simulation />} />
             <Route path="/config" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" />} />
           </Routes>
