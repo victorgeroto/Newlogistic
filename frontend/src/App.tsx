@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, NavLink, Route, Routes } from 'react-router-dom';
 import { api, canManage, useSession, type Company, type User } from './api';
 import { Login, Register } from './pages/Auth';
+import { Icon, Svg } from './components/icons';
 import Dashboard from './pages/Dashboard';
 import Warehouses from './pages/Warehouses';
 import CargoFit from './pages/CargoFit';
@@ -29,18 +30,21 @@ function Shell() {
           {company?.logo_url ? <img src={company.logo_url} alt="" /> : <div className="brand-mark">{company?.name.slice(0, 1)}</div>}
           <div>
             <b>{company?.name}</b>
-            <small>espaço da empresa</small>
+            <small>NewLogistic</small>
           </div>
         </div>
         <nav>
-          <NavLink to="/" end>Painel</NavLink>
-          <NavLink to="/cd">CD 3D</NavLink>
-          <NavLink to="/cargo">CargoFit</NavLink>
-          <NavLink to="/config">{canManage(user) ? 'Empresa & equipe' : 'Equipe'}</NavLink>
+          <span className="nav-section">Operação</span>
+          <NavLink to="/" end><Svg>{Icon.grid}</Svg>Painel</NavLink>
+          <NavLink to="/cd"><Svg>{Icon.warehouse}</Svg>CD 3D</NavLink>
+          <NavLink to="/cargo"><Svg>{Icon.truck}</Svg>CargoFit</NavLink>
+          <span className="nav-section">Conta</span>
+          <NavLink to="/config"><Svg>{canManage(user) ? Icon.settings : Icon.users}</Svg>{canManage(user) ? 'Empresa & equipe' : 'Equipe'}</NavLink>
         </nav>
         <div className="me">
-          <div>{user?.name}<small>{user?.role === 'owner' ? 'Proprietário' : user?.role === 'admin' ? 'Administrador' : 'Operador'}</small></div>
-          <button className="ghost" onClick={logout}>Sair</button>
+          <span className="avatar">{user?.name.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase()}</span>
+          <div className="me-name">{user?.name}<small>{user?.role === 'owner' ? 'Proprietário' : user?.role === 'admin' ? 'Administrador' : 'Operador'}</small></div>
+          <button className="icon-btn dark" onClick={logout} title="Sair" aria-label="Sair"><Svg>{Icon.logout}</Svg></button>
         </div>
       </aside>
       <main className="content">

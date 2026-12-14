@@ -69,6 +69,9 @@ const PLANS = [
   },
 ];
 
+/** Deslocamento aleatório para datetime('now', ...): "-N minutes" com N em [1, max]. */
+const ago = (rand, max) => `-${1 + Math.floor(rand() * max)} minutes`;
+
 function rng(seed) {
   let s = seed >>> 0;
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
@@ -107,12 +110,14 @@ export function seedCompany(cid, log = () => {}) {
               counted = Math.max(0, qty + Math.round((rand() - 0.6) * 40));
               if (counted === qty) counted = qty - 3;
               divergences++;
+            } else if (rand() < 0.3) {
+              counted = qty; // contagem cíclica que bateu com o sistema
             }
             const sku = `${wid}-${String(productIds.length + 1).padStart(5, '0')}`;
             const pid = Number(q.run(
               `INSERT INTO products (company_id, warehouse_id, sku, name, category, aisle, rack, level, qty_system, qty_counted, counted_at, color)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CASE WHEN ? IS NULL THEN NULL ELSE datetime('now') END, ?)`,
-              cid, wid, `SKU-${sku}`, pname, cat, a, k, l, qty, counted, counted, col
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CASE WHEN ? IS NULL THEN NULL ELSE datetime('now', ?) END, ?)`,
+              cid, wid, `SKU-${sku}`, pname, cat, a, k, l, qty, counted, counted, ago(rand, 360), col
             ).lastInsertRowid);
             productIds.push(pid);
           }
@@ -121,7 +126,15 @@ export function seedCompany(cid, log = () => {}) {
       log(`  ${productIds.length} produtos endereçados, ${divergences} com divergência de inventário`);
 
       for (let o = 1; o <= w.orders; o++) {
-        const oid = Number(q.run('INSERT INTO orders (company_id, warehouse_id, code) VALUES (?, ?, ?)', cid, wid, `PED-${wid}${String(o).padStart(3, '0')}`).lastInsertRowid);
+        // Pedidos ao longo do turno; os 2 mais antigos de cada CD já foram separados
+        const createdMin = (w.orders - o) * 35 + Math.floor(rand() * 25) + 5;
+        const picked = o <= 2;
+        const oid = Number(q.run(
+          `INSERT INTO orders (company_id, warehouse_id, code, status, created_at, picked_at)
+           VALUES (?, ?, ?, ?, datetime('now', ?), CASE WHEN ? THEN datetime('now', ?) END)`,
+          cid, wid, `PED-${wid}${String(o).padStart(3, '0')}`, picked ? 'picked' : 'open',
+          `-${createdMin} minutes`, picked ? 1 : 0, `-${Math.max(1, createdMin - 20 - Math.floor(rand() * 10))} minutes`
+        ).lastInsertRowid);
         const chosen = new Set();
         const size = Math.min(productIds.length, 4 + Math.floor(rand() * 8));
         while (chosen.size < size) chosen.add(productIds[Math.floor(rand() * productIds.length)]);
@@ -145,8 +158,8 @@ export function seedCompany(cid, log = () => {}) {
     for (const p of PLANS) {
       const truck = q.get('SELECT * FROM trucks WHERE id = ?', truckIds[p.truck]);
       const result = packTruck(truck, p.items);
-      q.run('INSERT INTO load_plans (company_id, truck_id, name, items_json, result_json) VALUES (?, ?, ?, ?, ?)',
-        cid, truck.id, p.name, JSON.stringify(p.items), JSON.stringify(result));
+      q.run(`INSERT INTO load_plans (company_id, truck_id, name, items_json, result_json, created_at) VALUES (?, ?, ?, ?, ?, datetime('now', ?))`,
+        cid, truck.id, p.name, JSON.stringify(p.items), JSON.stringify(result), ago(rand, 240));
       summary.plans++;
       const s = result.stats;
       log(`Plano "${p.name}" (${truck.name}): ${s.placedUnits}/${s.totalUnits} volumes, ${s.volumePct.toFixed(1)}% do volume, ${s.weight.toLocaleString('pt-BR')} kg` +
