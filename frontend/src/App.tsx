@@ -30,7 +30,7 @@ function Shell() {
           {company?.logo_url ? <img src={company.logo_url} alt="" /> : <div className="brand-mark">{company?.name.slice(0, 1)}</div>}
           <div>
             <b>{company?.name}</b>
-            <small>NewLogistic</small>
+            <small className="powered"><img src="/logo-mark-dark.svg" alt="" width={13} height={13} />NewLogistic</small>
           </div>
         </div>
         <nav>

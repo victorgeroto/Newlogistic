@@ -1,6 +1,9 @@
 <div align="center">
 
-# 🚚 NewLogistic
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="frontend/public/logo-dark.svg">
+  <img src="frontend/public/logo.svg" alt="NewLogistic" height="72">
+</picture>
 
 **Plataforma SaaS multiempresa de logística em 3D: gêmeo digital do armazém e otimização de carga de caminhões, direto no navegador.**
 

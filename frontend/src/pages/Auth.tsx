@@ -79,8 +79,7 @@ function AuthLayout({ children }: { children: ReactNode }) {
     <div className="auth">
       <section className="auth-hero">
         <div className="auth-brand">
-          <span className="auth-logo"><Svg size={22}>{Icon.cube}</Svg></span>
-          <span>NewLogistic</span>
+          <img src="/logo-dark.svg" alt="NewLogistic" height={40} />
         </div>
         <div className="auth-hero-body">
           <Illustration />

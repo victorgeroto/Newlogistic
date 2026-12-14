@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NewLogistic">
+  <title>NewLogistic</title>
+  <path d="M32 5 56 18.9 32 32.8 8 18.9Z" fill="#f1e5d6"/>
+  <path d="M8 18.9 32 32.8V60.5L8 46.6Z" fill="#c69c72"/>
+  <path d="M56 18.9 32 32.8V60.5L56 46.6Z" fill="#5c3d2e"/>
+  <path d="M8 18.9 32 32.8 56 18.9M32 32.8V60.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M37 51.8V35.4L51 43.5V27.1" fill="none" stroke="#d9b48a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
