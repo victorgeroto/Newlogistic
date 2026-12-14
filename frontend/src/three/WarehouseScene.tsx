@@ -6,7 +6,7 @@ import type { Product, Warehouse } from '../api';
 
 export const CROSS = 1.5;
 
-function rowZ(wh: Warehouse, aisle: number) {
+export function rowZ(wh: Warehouse, aisle: number) {
   return (aisle - 1) * (wh.bay_depth + wh.aisle_width);
 }
 
@@ -20,7 +20,7 @@ export function slotCenter(wh: Warehouse, p: Pick<Product, 'aisle' | 'rack' | 'l
 
 export const isDivergent = (p: Product) => p.qty_counted != null && p.qty_counted !== p.qty_system;
 
-function Racks({ wh }: { wh: Warehouse }) {
+export function Racks({ wh }: { wh: Warehouse }) {
   const H = wh.levels * wh.level_height;
   const uprights: [number, number, number][] = [];
   const beams: [number, number, number][] = [];
@@ -50,7 +50,7 @@ function Racks({ wh }: { wh: Warehouse }) {
   );
 }
 
-function ProductBox({ wh, p, state, accent, onClick }: {
+export function ProductBox({ wh, p, state, accent, onClick }: {
   wh: Warehouse; p: Product; state: 'normal' | 'dim' | 'highlight' | 'divergent'; accent: string; onClick: () => void;
 }) {
   const ref = useRef<THREE.Mesh>(null);
