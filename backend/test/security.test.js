@@ -5,6 +5,9 @@ process.env.DB_FILE = ':memory:';
 process.env.BCRYPT_ROUNDS = '4'; // testes rápidos
 process.env.REGISTER_RATE_LIMIT = '100';
 process.env.LOGIN_RATE_LIMIT = '5';
+
+// Senha gerada em tempo de execução: nenhuma credencial fica escrita no repositório
+const PASS = `Tst${(await import('node:crypto')).randomBytes(9).toString('base64url')}9a`;
 const { app } = await import('../src/server.js');
 
 let server, base;
@@ -43,14 +46,14 @@ let n = 0;
 async function newCompany() {
   const c = client();
   n++;
-  const r = await c.call('/auth/register', { method: 'POST', body: { companyName: `Empresa ${n}`, name: 'Dono', email: `dono${n}@teste.com`, password: 'senhaForte123' } });
+  const r = await c.call('/auth/register', { method: 'POST', body: { companyName: `Empresa ${n}`, name: 'Dono', email: `dono${n}@teste.com`, password: PASS } });
   assert.equal(r.status, 201);
   return { c, email: `dono${n}@teste.com` };
 }
 
 test('cookie de sessão é httpOnly, SameSite=Strict e o token não vai no corpo', async () => {
   const c = client();
-  const r = await c.call('/auth/register', { method: 'POST', body: { companyName: 'Cookie SA', name: 'Ana', email: 'cookie@teste.com', password: 'senhaForte123' } });
+  const r = await c.call('/auth/register', { method: 'POST', body: { companyName: 'Cookie SA', name: 'Ana', email: 'cookie@teste.com', password: PASS } });
   assert.equal(r.status, 201);
   assert.match(r.setCookie, /HttpOnly/i);
   assert.match(r.setCookie, /SameSite=Strict/i);
@@ -98,17 +101,17 @@ test('CSRF: alteração sem X-Requested-With é bloqueada', async () => {
 
 test('operador não altera configurações da empresa', async () => {
   const { c } = await newCompany();
-  const created = await c.call('/users', { method: 'POST', body: { name: 'Op', email: `op${n}@teste.com`, password: 'senhaForte123' } });
+  const created = await c.call('/users', { method: 'POST', body: { name: 'Op', email: `op${n}@teste.com`, password: PASS } });
   assert.equal(created.body.role, 'operator');
   const op = client();
-  assert.equal((await op.call('/auth/login', { method: 'POST', body: { email: `op${n}@teste.com`, password: 'senhaForte123' } })).status, 200);
+  assert.equal((await op.call('/auth/login', { method: 'POST', body: { email: `op${n}@teste.com`, password: PASS } })).status, 200);
   assert.equal((await op.call('/company', { method: 'PUT', body: { name: 'hack' } })).status, 403);
-  assert.equal((await op.call('/users', { method: 'POST', body: { name: 'Xavier', email: 'x@x.com', password: 'senhaForte123' } })).status, 403);
+  assert.equal((await op.call('/users', { method: 'POST', body: { name: 'Xavier', email: 'x@x.com', password: PASS } })).status, 403);
 });
 
 test('admin não consegue se promover via role arbitrário', async () => {
   const { c } = await newCompany();
-  const r = await c.call('/users', { method: 'POST', body: { name: 'Xavier', email: `own${n}@teste.com`, password: 'senhaForte123', role: 'owner' } });
+  const r = await c.call('/users', { method: 'POST', body: { name: 'Xavier', email: `own${n}@teste.com`, password: PASS, role: 'owner' } });
   assert.equal(r.body.role, 'operator');
 });
 
