@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import { q, tx } from '../db.js';
 import { authRequired, csrfGuard, endSession, startSession } from '../auth.js';
 import { config } from '../config.js';

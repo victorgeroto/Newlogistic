@@ -61,19 +61,29 @@ export const useSession = create<Session>((set) => ({
   },
 }));
 
+const OFFLINE = 'Não foi possível falar com o servidor. Verifique se o backend está rodando (npm run dev em /backend) e tente de novo.';
+
 export async function api<T = unknown>(path: string, opts: { method?: string; body?: unknown } = {}): Promise<T> {
-  const res = await fetch(`/api${path}`, {
-    method: opts.method || (opts.body ? 'POST' : 'GET'),
-    credentials: 'same-origin',
-    headers: {
-      'X-Requested-With': 'fetch', // exigido pelo servidor (proteção CSRF)
-      ...(opts.body ? { 'Content-Type': 'application/json' } : {}),
-    },
-    body: opts.body ? JSON.stringify(opts.body) : undefined,
-  });
+  let res: Response;
+  try {
+    res = await fetch(`/api${path}`, {
+      method: opts.method || (opts.body ? 'POST' : 'GET'),
+      credentials: 'same-origin',
+      headers: {
+        'X-Requested-With': 'fetch', // exigido pelo servidor (proteção CSRF)
+        ...(opts.body ? { 'Content-Type': 'application/json' } : {}),
+      },
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
+  } catch {
+    throw new Error(OFFLINE);
+  }
   if (res.status === 401 && path !== '/auth/me' && path !== '/auth/login') useSession.getState().clear();
   if (res.status === 204) return undefined as T;
-  const data = await res.json().catch(() => ({}));
+  const isJson = res.headers.get('content-type')?.includes('application/json');
+  const data = isJson ? await res.json().catch(() => ({})) : {};
+  // Resposta 5xx sem JSON = o proxy do Vite não alcançou a API (backend parado ou reiniciando)
+  if (!res.ok && !isJson && res.status >= 500) throw new Error(OFFLINE);
   if (!res.ok) throw new Error((data as { error?: string }).error || `Erro ${res.status}`);
   return data as T;
 }
