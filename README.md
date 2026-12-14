@@ -51,6 +51,13 @@ A plataforma é **multiempresa**: cada empresa cria o seu espaço, com equipe, p
 - **Carga por eixo** (equilíbrio de momentos) e **centro de gravidade**, com alertas de risco.
 - Animação passo a passo da sequência de carregamento.
 
+### 🎬 Simulação integrada
+- Junta os dois módulos numa cena só: o **galpão** com as estantes, a **doca** e o **caminhão** de ré no pátio.
+- Usa os dados salvos: escolha um armazém, um pedido e um plano de carga.
+- O operador percorre a rota de picking com o carrinho, leva o pedido à doca e, em seguida, os volumes do plano entram no baú na sequência calculada pelo CargoFit.
+- Linha do tempo com play/pausa, velocidade (1× a 20×) e avanço manual; câmeras de visão geral, seguindo o operador e na doca.
+- Indicadores ao vivo: distância percorrida, itens separados, volumes e peso já carregados, além do registro de eventos.
+
 ### 🏢 Plataforma
 - Cadastro self-service da empresa; papéis de **proprietário**, **administrador** e **operador**.
 - Personalização visual por empresa, aplicada em toda a interface e nas cenas 3D.
@@ -164,7 +171,7 @@ cd backend && npm test
 │   │   └── routes/            # auth, empresa, armazéns, carga, demo
 │   └── test/                  # algoritmos + segurança
 ├── frontend/src/
-│   ├── three/                 # cenas 3D (armazém e caminhão)
+│   ├── three/                 # cenas 3D (armazém, caminhão e simulação integrada)
 │   ├── pages/                 # telas
 │   └── api.ts                 # cliente HTTP e estado da sessão
 └── .github/                   # CI, CodeQL, Dependabot
