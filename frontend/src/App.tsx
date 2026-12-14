@@ -14,8 +14,8 @@ const PlanView = lazy(() => import('./pages/PlanView'));
 function useBrandTheme(company: Company | null) {
   useEffect(() => {
     const root = document.documentElement.style;
-    root.setProperty('--primary', company?.primary_color || '#2563eb');
-    root.setProperty('--accent', company?.accent_color || '#f59e0b');
+    root.setProperty('--primary', company?.primary_color || '#3b2418');
+    root.setProperty('--accent', company?.accent_color || '#c69c72');
     document.title = company ? `${company.name} · NewLogistic` : 'NewLogistic';
   }, [company]);
 }

@@ -97,7 +97,7 @@ export default function PlanView() {
         </div>
       </aside>
       <section className="stage">
-        <TruckScene plan={plan} visible={visible} background={company?.scene_background || '#0b1220'} accent={company?.primary_color || '#2563eb'} showCog={showCog} />
+        <TruckScene plan={plan} visible={visible} background={company?.scene_background || '#141110'} accent={company?.primary_color || '#3b2418'} showCog={showCog} />
         <div className="legend"><span>Cabine à esquerda · última entrega carregada primeiro, junto à cabine</span></div>
       </section>
     </div>
@@ -106,5 +106,5 @@ export default function PlanView() {
 
 function Meter({ pct }: { pct: number }) {
   const v = Math.max(0, Math.min(100, pct));
-  return <div className="meter"><div style={{ width: `${v}%`, background: pct > 100 ? '#ef4444' : pct > 90 ? '#f59e0b' : 'var(--primary)' }} /></div>;
+  return <div className="meter"><div style={{ width: `${v}%`, background: pct > 100 ? '#b3261e' : pct > 90 ? '#a0522d' : 'var(--primary)' }} /></div>;
 }

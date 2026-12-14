@@ -14,9 +14,9 @@ CREATE TABLE IF NOT EXISTS companies (
   id INTEGER PRIMARY KEY,
   name TEXT NOT NULL,
   slug TEXT NOT NULL UNIQUE,
-  primary_color TEXT NOT NULL DEFAULT '#2563eb',
-  accent_color TEXT NOT NULL DEFAULT '#f59e0b',
-  scene_background TEXT NOT NULL DEFAULT '#0b1220',
+  primary_color TEXT NOT NULL DEFAULT '#3b2418',
+  accent_color TEXT NOT NULL DEFAULT '#c69c72',
+  scene_background TEXT NOT NULL DEFAULT '#141110',
   logo_url TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
@@ -43,8 +43,8 @@ CREATE TABLE IF NOT EXISTS warehouses (
   bay_depth REAL NOT NULL DEFAULT 1.1,
   level_height REAL NOT NULL DEFAULT 1.5,
   aisle_width REAL NOT NULL DEFAULT 3.0,
-  floor_color TEXT NOT NULL DEFAULT '#1f2937',
-  rack_color TEXT NOT NULL DEFAULT '#f97316',
+  floor_color TEXT NOT NULL DEFAULT '#d9c6ae',
+  rack_color TEXT NOT NULL DEFAULT '#3b2418',
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -96,7 +96,7 @@ CREATE TABLE IF NOT EXISTS trucks (
   rear_axle_x REAL,
   front_axle_max REAL,
   rear_axle_max REAL,
-  color TEXT NOT NULL DEFAULT '#e5e7eb',
+  color TEXT NOT NULL DEFAULT '#f5efe6',
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -121,6 +121,31 @@ CREATE INDEX IF NOT EXISTS idx_plans_company ON load_plans(company_id);
 // Migração: bancos criados antes da revogação de sessão
 if (!db.prepare('PRAGMA table_info(users)').all().some((c) => c.name === 'token_version')) {
   db.exec('ALTER TABLE users ADD COLUMN token_version INTEGER NOT NULL DEFAULT 0');
+}
+
+// Migração idempotente: paleta antiga (azul/laranja) → paleta marrom.
+// Só troca valores que ainda estão no padrão antigo; cores escolhidas pela empresa são preservadas.
+{
+  const swaps = [
+    ['companies', 'primary_color', '#2563eb', '#3b2418'],
+    ['companies', 'accent_color', '#f59e0b', '#c69c72'],
+    ['companies', 'scene_background', '#0b1220', '#141110'],
+    ['warehouses', 'floor_color', '#1f2937', '#d9c6ae'],
+    ['warehouses', 'rack_color', '#f97316', '#3b2418'],
+    ['trucks', 'color', '#e5e7eb', '#f5efe6'],
+    ['trucks', 'color', '#fde68a', '#e8d9c5'],
+  ];
+  const demoColors = {
+    '#3b82f6': '#c69c72', '#22c55e': '#5c3d2e', '#a855f7': '#eadbc8', '#eab308': '#3a3a3a',
+    '#06b6d4': '#a0522d', '#f43f5e': '#8c7b6b', '#f8fafc': '#ffffff', '#f59e0b': '#a0522d',
+  };
+  for (const [from, to] of Object.entries(demoColors)) {
+    swaps.push(['products', 'color', from, to]);
+    db.prepare('UPDATE load_plans SET items_json = replace(items_json, ?, ?) WHERE instr(items_json, ?) > 0').run(from, to, from);
+  }
+  for (const [table, col, from, to] of swaps) {
+    db.prepare(`UPDATE ${table} SET ${col} = ? WHERE ${col} = ?`).run(to, from);
+  }
 }
 
 // node:sqlite não aceita undefined/boolean como parâmetro

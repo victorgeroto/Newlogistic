@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { api, canManage, useSession, type Warehouse } from '../api';
 
-const empty = { name: '', aisles: 4, racks_per_aisle: 10, levels: 4, bay_width: 2.7, bay_depth: 1.1, level_height: 1.5, aisle_width: 3, floor_color: '#1f2937', rack_color: '#f97316' };
+const empty = { name: '', aisles: 4, racks_per_aisle: 10, levels: 4, bay_width: 2.7, bay_depth: 1.1, level_height: 1.5, aisle_width: 3, floor_color: '#d9c6ae', rack_color: '#3b2418' };
 
 export function WarehouseForm({ initial, onSubmit, submitLabel }: {
   initial: typeof empty; onSubmit: (v: typeof empty) => Promise<void>; submitLabel: string;

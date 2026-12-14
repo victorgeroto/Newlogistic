@@ -43,7 +43,7 @@ function Racks({ wh }: { wh: Warehouse }) {
       </Instances>
       <Instances limit={beams.length} receiveShadow>
         <boxGeometry args={[wh.bay_width - 0.08, 0.06, wh.bay_depth]} />
-        <meshStandardMaterial color="#94a3b8" metalness={0.3} roughness={0.6} />
+        <meshStandardMaterial color="#b9a58e" metalness={0.3} roughness={0.6} />
         {beams.map((p, i) => <Instance key={i} position={p} />)}
       </Instances>
     </group>
@@ -56,7 +56,7 @@ function ProductBox({ wh, p, state, accent, onClick }: {
   const ref = useRef<THREE.Mesh>(null);
   const [x, y, z] = slotCenter(wh, p);
   const size: [number, number, number] = [wh.bay_width * 0.8, wh.level_height * 0.7, wh.bay_depth * 0.85];
-  const base = state === 'divergent' ? '#ef4444' : state === 'highlight' ? accent : p.color || '#64748b';
+  const base = state === 'divergent' ? '#ef4444' : state === 'highlight' ? accent : p.color || '#8c7b6b';
   useFrame(({ clock }) => {
     if (!ref.current) return;
     const m = ref.current.material as THREE.MeshStandardMaterial;
@@ -145,7 +145,7 @@ export default function WarehouseScene(props: WarehouseSceneProps) {
       <ambientLight intensity={0.55} />
       <directionalLight position={[X, span, Z * 1.5]} intensity={1.2} castShadow shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-span} shadow-camera-right={span} shadow-camera-top={span} shadow-camera-bottom={-span} />
-      <hemisphereLight args={['#dbeafe', '#1e293b', 0.4]} />
+      <hemisphereLight args={['#fff4e6', '#2b1d14', 0.4]} />
       <OrbitControls target={center} maxPolarAngle={Math.PI / 2.05} makeDefault />
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[X / 2, 0, Z / 2]} receiveShadow onClick={() => onSelect(null)}>

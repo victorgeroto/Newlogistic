@@ -175,8 +175,8 @@ export default function WarehouseView() {
           showDivergences={tab === 'divergencias'}
           route={tab === 'pedidos' && route ? route.path : null}
           routeStops={stopsInOrder}
-          accent={company?.accent_color || '#f59e0b'}
-          background={company?.scene_background || '#0b1220'}
+          accent={company?.accent_color || '#c69c72'}
+          background={company?.scene_background || '#141110'}
           selected={selected}
           onSelect={setSelected}
         />
@@ -221,7 +221,7 @@ function SelectedProduct({ p, onChange, manage }: { p: Product; onChange: () => 
 }
 
 function ProductForm({ wh, onSaved }: { wh: Warehouse; onSaved: () => Promise<void> }) {
-  const [f, setF] = useState({ sku: '', name: '', category: '', aisle: 1, rack: 1, level: 1, qty_system: 0, color: '#3b82f6' });
+  const [f, setF] = useState({ sku: '', name: '', category: '', aisle: 1, rack: 1, level: 1, qty_system: 0, color: '#c69c72' });
   const [msg, setMsg] = useState('');
   const [error, setError] = useState('');
   const u = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) =>

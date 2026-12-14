@@ -5,7 +5,7 @@ import type { LoadPlan } from '../api';
 
 const S = 0.01; // cm → m
 
-const PALETTE = ['#3b82f6', '#f59e0b', '#22c55e', '#a855f7', '#ef4444', '#06b6d4', '#eab308', '#ec4899', '#14b8a6', '#f97316'];
+const PALETTE = ['#c69c72', '#5c3d2e', '#eadbc8', '#a0522d', '#6f4e37', '#3a3a3a', '#8c7b6b', '#d9c6ae', '#7a5230', '#b08968'];
 export const itemColor = (plan: LoadPlan, idx: number) => plan.items[idx]?.color || PALETTE[idx % PALETTE.length];
 
 /**
@@ -26,13 +26,13 @@ export default function TruckScene({ plan, visible, background, accent, showCog 
       <color attach="background" args={[background]} />
       <ambientLight intensity={0.6} />
       <directionalLight position={[L, span * 2, W * 3]} intensity={1.2} castShadow />
-      <hemisphereLight args={['#dbeafe', '#1e293b', 0.4]} />
+      <hemisphereLight args={['#fff4e6', '#2b1d14', 0.4]} />
       <OrbitControls target={[L / 2, chassisY + H / 2, W / 2]} makeDefault />
 
       {/* chão */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[L / 2, 0, W / 2]} receiveShadow>
         <planeGeometry args={[L * 3 + 10, W * 8 + 10]} />
-        <meshStandardMaterial color="#334155" />
+        <meshStandardMaterial color="#3a2c22" />
       </mesh>
 
       {/* cabine */}
@@ -43,20 +43,20 @@ export default function TruckScene({ plan, visible, background, accent, showCog 
         </mesh>
         <mesh position={[-1.01, chassisY + 1.3, 0]}>
           <boxGeometry args={[0.02, 0.8, W * 0.85]} />
-          <meshStandardMaterial color="#0f172a" metalness={0.8} roughness={0.1} />
+          <meshStandardMaterial color="#141110" metalness={0.8} roughness={0.1} />
         </mesh>
       </group>
 
       {/* chassi e rodas */}
       <mesh position={[L / 2 - 1, chassisY - 0.15, W / 2]}>
         <boxGeometry args={[L + 2.2, 0.3, W * 0.6]} />
-        <meshStandardMaterial color="#1f2937" />
+        <meshStandardMaterial color="#2a2420" />
       </mesh>
       {[t.front_axle_x != null ? t.front_axle_x * S : -1.2, t.rear_axle_x != null ? t.rear_axle_x * S : L * 0.75].map((ax, i) =>
         [0, W].map((z) => (
           <mesh key={`${i}-${z}`} position={[ax, 0.5, z]} rotation={[Math.PI / 2, 0, 0]} castShadow>
             <cylinderGeometry args={[0.5, 0.5, 0.35, 24]} />
-            <meshStandardMaterial color="#111827" />
+            <meshStandardMaterial color="#141110" />
           </mesh>
         ))
       )}
@@ -65,19 +65,19 @@ export default function TruckScene({ plan, visible, background, accent, showCog 
         {/* assoalho e baú transparente */}
         <mesh position={[L / 2, -0.02, W / 2]} receiveShadow>
           <boxGeometry args={[L, 0.04, W]} />
-          <meshStandardMaterial color="#78716c" />
+          <meshStandardMaterial color="#8b6f55" />
         </mesh>
         <mesh position={[L / 2, H / 2, W / 2]}>
           <boxGeometry args={[L, H, W]} />
           <meshStandardMaterial color={t.color} transparent opacity={0.08} depthWrite={false} />
-          <Edges color="#e2e8f0" />
+          <Edges color="#e8d9c5" />
         </mesh>
 
         {boxes.slice(0, visible).map((b) => (
           <mesh key={b.seq} position={[(b.x + b.l / 2) * S, (b.y + b.h / 2) * S, (b.z + b.w / 2) * S]} castShadow receiveShadow>
             <boxGeometry args={[b.l * S - 0.004, b.h * S - 0.004, b.w * S - 0.004]} />
             <meshStandardMaterial color={itemColor(plan, b.item)} roughness={0.75} />
-            <Edges color="#0f172a" />
+            <Edges color="#141110" />
           </mesh>
         ))}
 

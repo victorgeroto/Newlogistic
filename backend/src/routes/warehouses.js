@@ -57,7 +57,7 @@ r.get('/warehouses', (req, res) => {
 });
 
 r.post('/warehouses', canManage, (req, res) => {
-  const d = pick({ bay_width: 2.7, bay_depth: 1.1, level_height: 1.5, aisle_width: 3, floor_color: '#1f2937', rack_color: '#f97316', ...req.body }, whSpec);
+  const d = pick({ bay_width: 2.7, bay_depth: 1.1, level_height: 1.5, aisle_width: 3, floor_color: '#d9c6ae', rack_color: '#3b2418', ...req.body }, whSpec);
   for (const k of ['name', 'aisles', 'racks_per_aisle', 'levels']) if (d[k] == null) throw bad(`Campo "${k}" é obrigatório`);
   const keys = Object.keys(d);
   const info = q.run(

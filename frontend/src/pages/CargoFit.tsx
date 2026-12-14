@@ -5,7 +5,7 @@ import { api, canManage, useSession, type CargoItem, type LoadPlan, type PlanSta
 type PlanRow = { id: number; name: string; created_at: string; truck_name: string; stats: PlanStats };
 
 const newItem = (): CargoItem => ({ name: '', length: 60, width: 40, height: 40, weight: 15, qty: 10, stop: 1, rotate: true, upright: true, stackable: true, color: null });
-const emptyTruck = { name: '', length: 850, width: 248, height: 260, max_weight: 14000, front_axle_x: -120, rear_axle_x: 620, front_axle_max: 6000, rear_axle_max: 10000, color: '#e5e7eb' };
+const emptyTruck = { name: '', length: 850, width: 248, height: 260, max_weight: 14000, front_axle_x: -120, rear_axle_x: 620, front_axle_max: 6000, rear_axle_max: 10000, color: '#f5efe6' };
 
 export default function CargoFit() {
   const user = useSession((s) => s.user);
@@ -117,7 +117,7 @@ export default function CargoFit() {
                     <td><input type="checkbox" checked={it.rotate} onChange={(e) => setItem(i, { rotate: e.target.checked })} /></td>
                     <td><input type="checkbox" checked={it.upright} onChange={(e) => setItem(i, { upright: e.target.checked })} /></td>
                     <td><input type="checkbox" checked={it.stackable} onChange={(e) => setItem(i, { stackable: e.target.checked })} /></td>
-                    <td><input type="color" value={it.color || '#3b82f6'} onChange={(e) => setItem(i, { color: e.target.value })} /></td>
+                    <td><input type="color" value={it.color || '#c69c72'} onChange={(e) => setItem(i, { color: e.target.value })} /></td>
                     <td><button type="button" className="link" onClick={() => setItems(items.filter((_, k) => k !== i))} disabled={items.length === 1}>×</button></td>
                   </tr>
                 ))}
