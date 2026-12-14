@@ -1,0 +1,35 @@
+# Dependências e builds
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# Segredos — NUNCA versionar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Banco de dados local
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# Logs e temporários
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editores / ferramentas locais
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.claude/
+.github/modernize/
