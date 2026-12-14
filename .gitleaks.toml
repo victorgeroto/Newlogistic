@@ -1,0 +1,9 @@
+title = "NewLogistic gitleaks config"
+
+[extend]
+useDefault = true
+
+# Senhas fictícias usadas apenas nos testes automatizados (banco em memória)
+[[allowlists]]
+description = "Fixtures de teste"
+paths = ['''backend/test/.*\.test\.js''']
